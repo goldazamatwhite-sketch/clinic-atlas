@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0B1220;
+  --bg-elevated: #10192B;
+  --surface: #131D31;
+  --surface-2: #18243A;
+  --surface-3: #1D2B43;
+  --border: #24324A;
+  --border-strong: #31445F;
+  --text: #EAF0F8;
+  --text-secondary: #A9B7CC;
+  --text-muted: #7F8DA3;
+  --danger: #E25555;
+  --danger-soft: rgba(226, 85, 85, 0.14);
+  --warning: #E2A23A;
+  --warning-soft: rgba(226, 162, 58, 0.14);
+  --info: #4C8DFF;
+  --info-soft: rgba(76, 141, 255, 0.14);
+  --success: #43B07A;
+  --success-soft: rgba(67, 176, 122, 0.14);
+  --teal: #45B6A5;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.45;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #34485F;
+  border-radius: 999px;
+}
+
+/* Range input styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 999px;
+  outline: none;
+  background: #2A3A52;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #F4F7FB;
+  border: 3px solid var(--info);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #F4F7FB;
+  border: 3px solid var(--info);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+/* Number input */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input:focus, select:focus, button:focus-visible {
+  outline: 2px solid rgba(76, 141, 255, 0.45);
+  outline-offset: 2px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Safe area for mobile */
+@supports (padding: max(0px)) {
+  .pb-safe {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
